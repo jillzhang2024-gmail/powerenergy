@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全网梗库词典 · 超全版</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
+html,body{min-height:100vh}
+body{background:#f8fafc;color:#1e293b;padding:20px;max-width:720px;margin:0 auto;transition:all 0.3s ease}
+body.dark{background:#0f172a;color:#f8fafc}
+
+.header{text-align:center;margin:40px 0 24px;animation:fadeInDown 0.6s ease}
+.header h1{font-size:34px;font-weight:800;background:linear-gradient(90deg,#7c3aed,#ec4899,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.dark .header h1{background:linear-gradient(90deg,#a78bfa,#f472b6,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.header p{font-size:15px;color:#64748b;margin-top:4px}
+body.dark .header p{color:#94a3b8}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;justify-content:center;animation:fadeIn 0.7s ease}
+.tab{padding:8px 12px;border-radius:12px;background:white;color:#475569;font-size:14px;font-weight:600;cursor:pointer;transition:0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+body.dark .tab{background:#1e293b;color:#cbd5e1}
+.tab:hover{transform:scale(0.95)}
+.tab.active{background:#8b5cf6;color:white}
+
+.tool-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;animation:fadeIn 0.7s ease}
+.search-box{flex:1;display:flex;gap:8px}
+.search-box input{flex:1;padding:14px 16px;border-radius:14px;border:none;outline:none;background:white;box-shadow:0 2px 10px rgba(0,0,0,0.05);font-size:15px}
+body.dark .search-box input{background:#1e293b;color:white}
+.search-box input:focus{box-shadow:0 0 0 2px #c084fc}
+.search-box button{padding:14px 16px;background:#8b5cf6;color:white;border:none;border-radius:14px;font-weight:600;cursor:pointer;transition:0.2s}
+.search-box button:hover{background:#7c3aed;transform:scale(0.97)}
+.random-btn{padding:14px 16px;background:#ec4899;color:white;border:none;border-radius:14px;font-weight:600;cursor:pointer;transition:0.2s}
+.random-btn:hover{background:#db2777;transform:scale(0.97)}
+.mode-btn{padding:14px 16px;background:#1e293b;color:white;border:none;border-radius:14px;font-weight:600;cursor:pointer;transition:0.2s}
+body.dark .mode-btn{background:white;color:#1e293b}
+
+.result-box{display:flex;flex-direction:column;gap:14px}
+.item{background:white;border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,0.05);display:flex;justify-content:space-between;align-items:flex-start;transition:all 0.25s ease;opacity:0;transform:translateY(10px)}
+body.dark .item{background:#1e293b;box-shadow:0 4px 14px rgba(0,0,0,0.2)}
+.item.show{opacity:1;transform:translateY(0)}
+.item:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 10px 25px rgba(0,0,0,0.09)}
+.item.jitter{animation:jitter 0.3s ease}
+.item .content{flex:1}
+.item .title{font-weight:700;font-size:16px;margin-bottom:6px;color:#3b82f6}
+body.dark .item .title{color:#93c5fd}
+.item .desc{font-size:14px;line-height:1.5;color:#475569}
+body.dark .item .desc{color:#cbd5e1}
+.highlight{background:#fef3c7;color:#92400e;padding:1px 3px;border-radius:3px}
+.copy-btn{padding:6px 10px;background:#f0f9ff;color:#0369a1;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;margin-left:10px}
+body.dark .copy-btn{background:#075985;color:#e0f2fe}
+
+.empty{text-align:center;padding:60px 20px;color:#94a3b8;animation:fadeIn 0.6s ease}
+.empty svg{width:50px;height:50px;margin-bottom:12px;opacity:0.5}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);padding:10px 18px;background:#10b981;color:white;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:all 0.3s ease;z-index:999}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.fireworks{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes jitter{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes firework{0%{transform:scale(0);opacity:1}50%{transform:scale(1.6);opacity:0.8}100%{transform:translateY(-40px);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">复制成功 ✅</div>
+<div class="fireworks" id="fireworks"></div>
+
+<div class="header">
+  <h1>全网梗库词典</h1>
+  <p>CP梗｜网络热梗｜抖音梗｜职场梗｜温柔能量转换</p>
+</div>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" onclick="switchTab('all')">全部</div>
+  <div class="tab" onclick="switchTab('cp')">CP专区</div>
+  <div class="tab" onclick="switchTab('douyin')">抖音热梗</div>
+  <div class="tab" onclick="switchTab('heihua')">网络黑话</div>
+  <div class="tab" onclick="switchTab('jiegeng')">接梗话术</div>
+  <div class="tab" onclick="switchTab('energy')">温柔转换</div>
+  <div class="tab" onclick="switchTab('zhichang')">职场梗</div>
+</div>
+
+<div class="tool-bar">
+  <div class="search-box">
+    <input type="text" id="keyword" placeholder="搜索：CP、活水、内推、塌房、白菜对我笑…">
+    <button onclick="search()">搜索梗</button>
+  </div>
+  <button class="random-btn" onclick="randomWord()">随机开盲盒</button>
+  <button class="mode-btn" id="modeBtn" onclick="toggleDarkMode()">暗黑模式</button>
+</div>
+
+<div class="result-box" id="result">
+  <div class="empty">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+      <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <p>搜个梗玩玩，或随机开盲盒～</p>
+  </div>
+</div>
+
+<script>
+const data = {
+  cp: [
+    { title: "CP · 基础定义", desc: "Coupling的缩写，原指情侣、配对，现延伸为粉丝将两个角色/真人进行配对，幻想他们之间有恋爱关系，不分性别、次元" },
+    { title: "CP · 磕/嗑", desc: "动词，指粉丝沉迷、喜欢、追捧某对CP，沉浸在CP的甜蜜互动中，例：“我磕的CP发糖了”“这对太好嗑了”" },
+    { title: "CP · 嗑到了", desc: "看到CP的甜蜜互动/细节后，产生心动、满足的情绪，确认自己的CP是“真的”，是嗑CP的核心情绪表达" },
+    { title: "CP · 磕死我了", desc: "强化版“嗑到了”，形容CP甜度爆表，互动过于甜蜜，让粉丝激动到极致，甚至有“血压飙升、嘴角失控”的夸张感受" },
+    { title: "CP · 发糖", desc: "CP之间出现甜蜜互动、亲密行为、暧昧对话等让粉丝感到开心的内容，是嗑CP最期待的场景" },
+    { title: "CP · 刀", desc: "与“糖”相反，CP出现虐心、分离、误会、BE结局等让粉丝感到难过的内容，例：“今天我的CP全是刀”" },
+    { title: "CP · 玻璃渣里找糖", desc: "形容CP的剧情/互动整体很虐，但粉丝仍能从细微处找到一点点甜蜜的细节，体现粉丝的执着" },
+    { title: "CP · 锁死", desc: "粉丝希望某对CP永远在一起，不分开，甚至夸张地说“把钥匙吞了”“焊死柜门”，表达对CP的坚定支持" },
+    { title: "CP · 拆家", desc: "指不喜欢某对CP，或喜欢其中一方和别人的CP，试图拆散原CP的粉丝，是CP粉的对立面" },
+    { title: "CP · 唯粉拆CP", desc: "某一方的唯粉反对自家偶像和别人组CP，认为CP会影响偶像形象/发展，从而攻击CP或另一方" },
+    { title: "CP · 官配", desc: "官方设定的配对，包括动画、漫画、影视剧等作品中明确设定的情侣关系，区别于粉丝自封的CP" },
+    { title: "CP · 民配", desc: "粉丝根据自己的喜好，将非官方设定的两个角色/真人组成的CP，是最常见的CP类型" },
+    { title: "CP · 拉郎配", desc: "强行将两个几乎没有交集的人/角色组成CP，甚至跨作品、跨次元，例：“把A和B拉郎配”" },
+    { title: "CP · 代餐", desc: "当正主CP没有新糖、或结局BE时，粉丝找其他类似的CP/内容来弥补遗憾，替代原CP带来的快乐" },
+    { title: "CP · 提纯", desc: "CP粉因为某些原因（如一方塌房、CP拆伙），转变为其中一方的唯粉，脱离CP粉群体的行为" },
+    { title: "CP · 爬墙", desc: "粉丝放弃原来磕的CP，转而喜欢另一对CP，例：“我爬墙了，现在磕B和C”" },
+    { title: "CP · 回踩", desc: "爬墙/脱粉后，反过来攻击原来的CP/正主，是饭圈/CP圈的负面行为" },
+    { title: "CP · BE", desc: "Bad Ending的缩写，指CP的结局是悲剧，如分离、死亡、误会解开但错过等，是粉丝最不想看到的结局" },
+    { title: "CP · HE", desc: "Happy Ending的缩写，指CP的结局是圆满的，如在一起、结婚、相守等，是粉丝最期待的结局" },
+    { title: "CP · OOC", desc: "Out of Character的缩写，指角色的行为、性格偏离了原本的设定，导致CP互动显得不自然，例：“这个同人文里的A太OOC了，磕不下去”" },
+    { title: "CP · 营业CP", desc: "真人CP为了流量、热度、作品宣传而刻意表现出的甜蜜互动，并非真实的恋爱关系，粉丝对此态度两极" },
+    { title: "CP · 真情侣", desc: "粉丝认为自己磕的CP是真实的恋爱关系，而非营业，是CP粉的终极追求" },
+    { title: "CP · 塌房", desc: "CP的一方/双方出现负面新闻（如恋爱、出轨、违法失德等），或被证实CP是假的，导致粉丝的幻想破灭" },
+    { title: "CP · 蒸煮", desc: "“正主”的谐音，指CP对应的真人/角色本人，例：“蒸煮发糖了”“蒸煮塌房了”" },
+    { title: "CP · 贴贴", desc: "日语“てぇてぇ”的谐音，原指甜蜜、黏人，现指CP之间亲密靠近、贴在一起的行为，也用于粉丝表达对CP的喜爱，例：“快来贴贴！”" },
+    { title: "CP · 糖点", desc: "CP之间能体现甜蜜、暧昧的细节，包括眼神、动作、对话、同款物品等，是粉丝挖掘的核心内容" },
+    { title: "CP · 显微镜女孩/男孩", desc: "形容嗑CP的粉丝观察力极强，能从CP的细微动作、眼神、甚至背景细节中找到糖点，堪比用显微镜看画面" },
+    { title: "CP · 超话", desc: "微博等平台为某对CP设立的专属讨论区，是CP粉聚集、分享糖点、交流的核心阵地" },
+    { title: "CP · 产粮", desc: "CP粉创作同人文、同人图、视频、表情包等内容，为CP圈贡献内容，例：“今天我为CP产粮了”" },
+    { title: "CP · 吃粮", desc: "粉丝观看、阅读其他CP粉创作的同人内容，例：“今天吃了好多我CP的粮，太满足了”" },
+    { title: "CP · 绝配/顶配/天仙配", desc: "形容CP非常契合，无论是性格、颜值、互动都完美匹配，是对CP的最高赞美" },
+    { title: "CP · 氛围感CP", desc: "没有太多实际互动，但靠眼神、气质、场景营造出的暧昧氛围让粉丝觉得好嗑的CP" },
+    { title: "CP · 冷圈CP", desc: "喜欢的人很少、热度低的CP，粉丝通常比较佛系" },
+    { title: "CP · 大热CP", desc: "人气高、讨论度高、糖点多的CP，粉丝群体庞大" },
+    { title: "CP · 逆CP", desc: "与主流嗑法相反的配对方式，例：主流嗑A攻B受，逆CP就是B攻A受" },
+    { title: "CP · 互攻", desc: "CP双方没有固定的攻受设定，可互相主导" },
+    { title: "CP · 年上CP", desc: "一方年龄比另一方大的CP，通常指年长者为攻" },
+    { title: "CP · 年下CP", desc: "一方年龄比另一方小的CP，通常指年少者为攻" },
+    { title: "CP · 养成系CP", desc: "一方看着另一方长大，或两人一起成长的CP，有独特的陪伴感" },
+    { title: "CP · 破镜重圆CP", desc: "曾经分开过，后来又重新在一起的CP，虐中带甜" },
+    { title: "CP · 欢喜冤家CP", desc: "日常互怼、吵吵闹闹，但实则互相喜欢的CP" },
+    { title: "CP · 双向奔赴", desc: "CP双方都主动向对方靠近，而非单方面付出，是嗑CP的顶级糖点" },
+    { title: "CP · 单箭头", desc: "只有一方喜欢另一方，另一方无回应，是虐心糖点" },
+    { title: "CP · 双箭头", desc: "双方互相喜欢，是最甜的糖点之一" },
+    { title: "CP · 公费恋爱", desc: "调侃真人CP借着工作名义谈恋爱、发糖" },
+    { title: "CP · 避嫌", desc: "CP双方为了避嫌，刻意减少互动、保持距离" },
+    { title: "CP · 扫楼", desc: "真人CP去各大平台办公室打卡，现场发糖" },
+    { title: "CP · 售后", desc: "作品结束后，CP仍有互动、发糖，满足粉丝期待" },
+    { title: "CP · 无售后", desc: "作品结束后，CP几乎无互动，粉丝意难平" },
+    { title: "CP · 同框即糖", desc: "只要CP同框出现，就算没有互动，粉丝也觉得是糖点" },
+    { title: "CP · 眼神糖", desc: "从CP的眼神交流中解读出的甜蜜细节" },
+    { title: "CP · 体型差", desc: "CP双方身高、体型有明显差距，是粉丝喜欢的萌点" },
+    { title: "CP · 性格差", desc: "CP双方性格互补（如高冷×活泼），是经典萌点" }
+  ],
+  jiegeng: [
+    { title: "接梗 · 太难了 / 累麻了", desc: "没事，我陪你一起难，难着难着就不难了" },
+    { title: "接梗 · 又长胖了", desc: "那是可爱在膨胀，不是体重在上涨" },
+    { title: "接梗 · 不想努力了", desc: "那就先歇会儿，好运都在慢节奏里" },
+    { title: "接梗 · 啥也不会", desc: "不会就学，学不会就快乐地不会" },
+    { title: "接梗 · 冷场沉默", desc: "沉默是今晚的康桥，也是我们的默契" },
+    { title: "接梗 · 好无聊", desc: "无聊是宇宙给你发呆的许可证" },
+    { title: "接梗 · 好烦啊", desc: "烦就对了，说明你还在认真生活" },
+    { title: "接梗 · 我好穷", desc: "穷是暂时的，可爱是永久的" },
+    { title: "接梗 · 不想上班", desc: "不想上就对了，谁想上啊" },
+    { title: "接梗 · 今天好倒霉", desc: "倒霉用完了，接下来全是好运" },
+    { title: "接梗 · 卷不动了", desc: "卷不动就躺平，躺够了再卷" },
+    { title: "接梗 · 我emo了", desc: "emo只是暂时的，快乐才是主旋律" },
+    { title: "接梗 · 好尴尬", desc: "只要我不尴尬，尴尬的就是别人" },
+    { title: "接梗 · 好生气", desc: "生气是拿别人的错误惩罚自己" },
+    { title: "接梗 · 好羡慕", desc: "别人发光，不代表我就暗淡" },
+    { title: "接梗 · 好绝望", desc: "关关难过关关过，前路漫漫亦灿烂" },
+    { title: "接梗 · 好纠结", desc: "成年人不做选择，快乐全都要" },
+    { title: "接梗 · 睡不着", desc: "月亮不睡你不睡，你是熬夜小宝贝" },
+    { title: "接梗 · 不想说话", desc: "允许自己安静一会儿，这很正常" },
+    { title: "接梗 · 人间不值得", desc: "人间不值得，但你值得" },
+    { title: "接梗 · 我裂开了", desc: "裂就裂吧，缝补一下还能继续可爱" },
+    { title: "接梗 · 破防了", desc: "破防是因为真心，真心永远珍贵" },
+    { title: "接梗 · 栓Q", desc: "栓Q you，缘分到了拦不住" },
+    { title: "接梗 · 退退退", desc: "所有不开心，通通退退退" },
+    { title: "接梗 · 绝绝子", desc: "你才是真的绝绝子，可爱本人" },
+    { title: "接梗 · 我真的会谢", desc: "谢就对了，生活处处有惊喜" },
+    { title: "接梗 · 这谁顶得住", desc: "顶不住就歇会儿，没人逼你硬撑" },
+    { title: "接梗 · 别管我了", desc: "好的，那我默默守护你" },
+    { title: "接梗 · 别卷了", desc: "不卷了，一起快乐摸鱼" },
+    { title: "接梗 · 救命", desc: "来了来了，可爱救星已上线" },
+    { title: "接梗 · 好甜", desc: "你比糖还甜，比剧情还好嗑" },
+    { title: "接梗 · 好嗑", desc: "嗑到了嗑到了，嘴角已经上天" },
+    { title: "接梗 · 磕到了", desc: "这对我很满意，继续给我甜" },
+    { title: "接梗 · 磕死我了", desc: "血压飙升，嘴角失控，太好嗑了" },
+    { title: "接梗 · 贴贴", desc: "来贴贴，治愈一切不开心" },
+    { title: "接梗 · 贴贴吗", desc: "贴贴！立刻马上现在就贴" },
+    { title: "接梗 · 好配", desc: "绝配顶配天仙配，说的就是你们" },
+    { title: "接梗 · 好甜啊", desc: "甜度超标，建议申请吉尼斯" },
+    { title: "接梗 · 我先磕为敬", desc: "我随磕随到，永不缺席" },
+    { title: "接梗 · 这对我锁死", desc: "钥匙我吞了，谁也别想拆" },
+    { title: "接梗 · 我磕的CP塌房了", desc: "旧的不去新的不来，下一对更甜" },
+    { title: "接梗 · 我磕的CP是BE", desc: "BE才是人间真实，遗憾也是一种美" },
+    { title: "接梗 · 我在玻璃渣里找糖", desc: "能找到就说明还有希望，不亏" },
+    { title: "接梗 · 我爬墙了", desc: "爬墙不可耻，快乐最重要" },
+    { title: "接梗 · 工资太低了", desc: "工资低是暂时的，能力提升是永久的" },
+    { title: "接梗 · 面试挂了", desc: "不是你不行，是岗位配不上你" },
+    { title: "接梗 · 内推没消息", desc: "好机会值得等，下一个更靠谱" },
+    { title: "接梗 · 活水失败了", desc: "此处不留爷，自有留爷处" },
+    { title: "接梗 · 被优化了", desc: "不是你不好，是公司没眼光" },
+    { title: "接梗 · 加班到吐", desc: "加班是福报？不，是换钱的筹码" },
+    { title: "接梗 · 被老板骂了", desc: "老板的话听听就好，别往心里去" },
+    { title: "接梗 · 项目黄了", desc: "旧项目结束，新项目才会来" },
+    { title: "接梗 · 年终奖少了", desc: "少就少点，健康开心最重要" },
+    { title: "接梗 · 被同事坑了", desc: "吃一堑长一智，下次就精明了" },
+    { title: "接梗 · 背锅了", desc: "能背锅说明你有价值，总比透明人强" },
+    { title: "接梗 · 晋升失败", desc: "晋升看时机，实力不会缺席" },
+    { title: "接梗 · 35岁危机", desc: "35岁是黄金年龄，经验比年轻人多" },
+    { title: "接梗 · 找不到工作", desc: "不是没工作，是没遇到合适的" },
+    { title: "接梗 · 副业亏了", desc: "亏点小钱买经验，不亏" },
+    { title: "接梗 · 被客户刁难", desc: "客户越刁难，你能力越强" },
+    { title: "接梗 · 开会开到吐", desc: "开会也是摸鱼的好时机" },
+    { title: "接梗 · KPI完不成", desc: "KPI是老板的，快乐是自己的" },
+    { title: "接梗 · 团建好无聊", desc: "团建免费吃喝，不亏" },
+    { title: "接梗 · 通勤好累", desc: "通勤时间可以听歌充电，也不错" },
+    { title: "接梗 · 被画饼了", desc: "饼吃多了，就知道哪个是真的了" },
+    { title: "接梗 · 职场PUA", desc: "他PUA你，你就左耳进右耳出" },
+    { title: "接梗 · 内卷太严重", desc: "他们卷他们的，我摸我的鱼" },
+    { title: "接梗 · 想裸辞", desc: "想辞就辞，大不了重新开始" },
+    { title: "接梗 · 不敢裸辞", desc: "谨慎点好，骑驴找马更稳妥" },
+    { title: "接梗 · 跳槽后悔了", desc: "后悔就当体验，下次选更准" }
+  ],
+  heihua: [
+    { title: "黑话 · 扁平化管理", desc: "人少、层级简单，晋升空间有限" },
+    { title: "黑话 · 弹性工作制", desc: "上班要准时，下班不一定" },
+    { title: "黑话 · 具备抗压能力", desc: "能接受加班、背锅、高强度工作" },
+    { title: "黑话 · 闭环思维", desc: "凡事有交代，件件有着落，别甩锅" },
+    { title: "黑话 · 赋能", desc: "给你方法/口号，让你自己加油干" },
+    { title: "黑话 · 抓手", desc: "能落地、可执行的具体工作" },
+    { title: "黑话 · 颗粒度", desc: "细节够不够细，是否深入" },
+    { title: "黑话 · 对齐", desc: "开会统一信息、统一口径" },
+    { title: "黑话 · 破防", desc: "心理防线被突破，情绪崩溃" },
+    { title: "黑话 · 绝绝子", desc: "太绝了，表示赞美或惊叹" },
+    { title: "黑话 · 栓Q", desc: "thank you 谐音，常用于无奈或搞笑" },
+    { title: "黑话 · 退退退", desc: "拒绝、不想接受、远离某事" },
+    { title: "黑话 · 摆烂", desc: "事情已经这样，干脆不努力了" },
+    { title: "黑话 · 内卷", desc: "无意义的内部竞争、过度消耗" },
+    { title: "黑话 · 躺平", desc: "不反抗、不焦虑、佛系生活" },
+    { title: "黑话 · 摸鱼", desc: "上班时间偷懒，不认真工作" },
+    { title: "黑话 · 划水", desc: "做事敷衍，只做表面功夫" },
+    { title: "黑话 · 打工人", desc: "对上班族的自嘲称呼" },
+    { title: "黑话 · EMO", desc: "情绪低落、伤感、网抑云状态" },
+    { title: "黑话 · 裂开", desc: "心态崩了、受不了、无语" },
+    { title: "黑话 · 破大防", desc: "极度破防，情绪彻底失控" },
+    { title: "黑话 · 蚌埠住了", desc: "绷不住了，忍不住想哭/想笑" },
+    { title: "黑话 · 泰酷辣", desc: "太酷了，表示极度帅气、厉害" },
+    { title: "黑话 · 挖野菜", desc: "恋爱脑、为爱情卑微到土里" },
+    { title: "黑话 · 恋爱脑", desc: "一谈恋爱就失去理智，满脑子都是对方" },
+    { title: "黑话 · 显眼包", desc: "爱出风头、搞笑又可爱的人" },
+    { title: "黑话 · 普信男/女", desc: "普通却过度自信的人" },
+    { title: "黑话 · 小镇做题家", desc: "出身普通，只会埋头考试的人" },
+    { title: "黑话 · 气氛组", desc: "负责带动气氛、活跃场子的人" },
+    { title: "黑话 · 干饭人", desc: "热爱吃饭、干饭第一的人" },
+    { title: "黑话 · 干饭魂", desc: "干饭是人生信仰，吃饭最积极" },
+    { title: "黑话 · 干饭王", desc: "吃饭最猛、最能吃的人" },
+    { title: "黑话 · 塌房", desc: "偶像/CP人设崩塌，让人失望" },
+    { title: "黑话 · 提纯", desc: "CP粉变成单人唯粉" },
+    { title: "黑话 · 唯粉", desc: "只喜欢一个人的粉丝" },
+    { title: "黑话 · 团粉", desc: "喜欢整个团体的粉丝" },
+    { title: "黑话 · 路人粉", desc: "有好感但不狂热的粉丝" },
+    { title: "黑话 · 死忠粉", desc: "非常忠诚、不离不弃的粉丝" },
+    { title: "黑话 · 白月光", desc: "心中最美好、无法替代的人" },
+    { title: "黑话 · 朱砂痣", desc: "刻骨铭心、难以忘记的人" },
+    { title: "黑话 · 意难平", desc: "让人遗憾、放不下的结局" },
+    { title: "黑话 · BE", desc: "Bad End，悲剧结局" },
+    { title: "黑话 · HE", desc: "Happy End，圆满结局" },
+    { title: "黑话 · OOC", desc: "Out of Character，角色性格崩坏" },
+    { title: "黑话 · 代餐", desc: "用类似内容弥补原版遗憾" },
+    { title: "黑话 · 天花板", desc: "最高级别、无法超越的存在" },
+    { title: "黑话 · 绝配", desc: "非常合适、天生一对" },
+    { title: "黑话 · 顶配", desc: "顶级配置，完美组合" },
+    { title: "黑话 · 天仙配", desc: "像神仙一样般配，无可挑剔" },
+    { title: "黑话 · 蒸煮", desc: "“正主”的谐音，指偶像、CP本人，饭圈/CP圈常用" },
+    { title: "黑话 · 产粮", desc: "创作同人内容（文、图、视频），为CP圈/饭圈贡献内容" },
+    { title: "黑话 · 吃粮", desc: "观看、阅读同人内容，享受CP带来的快乐" },
+    { title: "黑话 · 爬墙", desc: "放弃原来喜欢的偶像/CP，转而喜欢其他人/CP" },
+    { title: "黑话 · 回踩", desc: "脱粉后反过来攻击原来的偶像/CP" },
+    { title: "黑话 · 发糖", desc: "CP出现甜蜜互动，让粉丝感到开心" },
+    { title: "黑话 · 刀", desc: "CP出现虐心、分离等让粉丝难过的内容" },
+    { title: "黑话 · 营业", desc: "偶像/CP为了流量刻意表现出的互动，非真实状态" },
+    { title: "黑话 · 活水", desc: "大厂内部转岗/内部竞聘，不用离职就能换部门/岗位" },
+    { title: "黑话 · 内推", desc: "通过公司内部员工推荐入职，比社招成功率更高" },
+    { title: "黑话 · 背调", desc: "背景调查，入职前核实候选人的工作经历、薪资等信息" },
+    { title: "黑话 · 优化", desc: "裁员的委婉说法，例：“公司优化了一批人”" },
+    { title: "黑话 · 毕业", desc: "大厂裁员的另一种委婉说法，例：“被毕业了”" },
+    { title: "黑话 · 画饼", desc: "领导承诺空头福利，只说不做，例：“老板又给我画饼了”" },
+    { title: "黑话 · 背锅", desc: "替别人承担错误责任，例：“这次我又背锅了”" },
+    { title: "黑话 · 甩锅", desc: "把自己的错误责任推给别人，例：“别甩锅给我”" },
+    { title: "黑话 · PUA", desc: "职场精神控制，通过否定、打压让员工自我怀疑" },
+    { title: "黑话 · 996", desc: "早9点上班，晚9点下班，一周6天，高强度工作模式" },
+    { title: "黑话 · 007", desc: "全天无休，一天24小时待命的工作模式" },
+    { title: "黑话 · 大小周", desc: "一周单休一周双休，交替进行" },
+    { title: "黑话 · 摸鱼搭子", desc: "上班一起偷懒、摸鱼的同事" },
+    { title: "黑话 · 饭搭子", desc: "上班一起吃饭的同事" },
+    { title: "黑话 · 卷王", desc: "职场中极度内卷、拼命工作的人" },
+    { title: "黑话 · 躺平族", desc: "职场中佛系工作、不求上进的人" },
+    { title: "黑话 · 职场老油条", desc: "工作多年、经验丰富、懂得摸鱼的老员工" },
+    { title: "黑话 · 职场小白", desc: "刚入职场、啥也不懂的新人" },
+    { title: "黑话 · 空降兵", desc: "直接从外部调入公司担任管理岗位的人" },
+    { title: "黑话 · 螺丝钉", desc: "在公司做着重复、基础工作的普通员工" },
+    { title: "黑话 · 核心骨干", desc: "公司里掌握核心业务、不可替代的员工" }
+  ],
+  energy: [
+    { title: "能量转换 · 失业", desc: "慢就业" },
+    { title: "能量转换 · 贫穷", desc: "待富状态" },
+    { title: "能量转换 · 失败", desc: "成长型经历" },
+    { title: "能量转换 · 懒惰", desc: "低耗待机" },
+    { title: "能量转换 · 自卑", desc: "谨慎自省" },
+    { title: "能量转换 · 焦虑", desc: "高度在意" },
+    { title: "能量转换 · 迷茫", desc: "方向探索期" },
+    { title: "能量转换 · 拖延", desc: "谨慎启动" },
+    { title: "能量转换 · 孤独", desc: "独处充电" },
+    { title: "能量转换 · 脆弱", desc: "感受力强" },
+    { title: "能量转换 · 敏感", desc: "细节感知强" },
+    { title: "能量转换 · 嘴笨", desc: "真诚慢热型表达" },
+    { title: "能量转换 · 笨拙", desc: "稳健成长型选手" },
+    { title: "能量转换 · 落后", desc: "蓄力追赶期" },
+    { title: "能量转换 · 平庸", desc: "稳定基础款人才" },
+    { title: "能量转换 · 爱慕虚荣", desc: "价值向往型人格" },
+    { title: "能量转换 · 没出息", desc: "晚熟潜力股" },
+    { title: "能量转换 · 不合群", desc: "独立频道人格" },
+    { title: "能量转换 · 情绪化", desc: "情感响应强" },
+    { title: "能量转换 · 没本事", desc: "能力成长中" },
+    { title: "能量转换 · 玻璃心", desc: "共情力很高" },
+    { title: "能量转换 · 没人要", desc: "静待识货" },
+    { title: "能量转换 · 不争气", desc: "觉醒稍晚" },
+    { title: "能量转换 · 废物感", desc: "低谷体验者" },
+    { title: "能量转换 · 摆烂", desc: "暂停式调整" },
+    { title: "能量转换 · 认命", desc: "阶段性接受现实" },
+    { title: "能量转换 · 胆小", desc: "风险感知强" },
+    { title: "能量转换 · 自我怀疑", desc: "反思能力强" },
+    { title: "能量转换 · 社恐", desc: "慢热型社交人格" },
+    { title: "能量转换 · 讨好型人格", desc: "高共情合作型人格" },
+    { title: "能量转换 · CP塌房", desc: "审美重置期" },
+    { title: "能量转换 · 嗑的CP是BE", desc: "遗憾体验型审美" },
+    { title: "能量转换 · 爬墙被骂", desc: "审美多元探索者" },
+    { title: "能量转换 · 没粮可吃", desc: "创作灵感酝酿期" },
+    { title: "能量转换 · 被裁员", desc: "职业重启期" },
+    { title: "能量转换 · 内推失败", desc: "机会筛选期" },
+    { title: "能量转换 · 活水失败", desc: "岗位匹配探索期" },
+    { title: "能量转换 · 面试挂了", desc: "适配度验证期" },
+    { title: "能量转换 · 加班太多", desc: "价值输出高峰期" },
+    { title: "能量转换 · 工资太低", desc: "能力积累期" },
+    { title: "能量转换 · 被PUA", desc: "抗压能力提升期" },
+    { title: "能量转换 · 背锅了", desc: "责任担当体验期" },
+    { title: "能量转换 · 被甩锅", desc: "边界感建立期" },
+    { title: "能量转换 · 晋升失败", desc: "综合能力打磨期" },
+    { title: "能量转换 · 项目黄了", desc: "资源重新配置期" },
+    { title: "能量转换 · 被客户骂", desc: "沟通能力升级期" },
+    { title: "能量转换 · 被老板骂", desc: "职场心智成熟度提升期" },
+    { title: "能量转换 · 通勤太累", desc: "独处思考时间" },
+    { title: "能量转换 · 开会太多", desc: "信息接收密集期" },
+    { title: "能量转换 · KPI完不成", desc: "目标校准期" },
+    { title: "能量转换 · 年终奖少", desc: "风险对冲期" },
+    { title: "能量转换 · 副业亏钱", desc: "商业模式验证期" },
+    { title: "能量转换 · 35岁危机", desc: "职业黄金期" },
+    { title: "能量转换 · 找不到工作", desc: "职业定位探索期" },
+    { title: "能量转换 · 裸辞后悔", desc: "决策复盘期" },
+    { title: "能量转换 · 跳槽后悔", desc: "适配度调整期" },
+    { title: "能量转换 · 同事关系差", desc: "社交边界建立期" },
+    { title: "能量转换 · 领导不待见", desc: "独立价值证明期" },
+    { title: "能量转换 · 工作没意义", desc: "人生价值探索期" },
+    { title: "能量转换 · 摸鱼被抓", desc: "工作节奏调整期" },
+    { title: "能量转换 · 划水被说", desc: "效率优化期" },
+    { title: "能量转换 · 内卷太累", desc: "精力分配优化期" },
+    { title: "能量转换 · 躺平被说", desc: "生活方式选择期" },
+    { title: "能量转换 · 不会拒绝", desc: "高配合度人格" },
+    { title: "能量转换 · 太爱面子", desc: "形象管理型人格" },
+    { title: "能量转换 · 太抠门", desc: "财务规划型人格" },
+    { title: "能量转换 · 太败家", desc: "消费体验型人格" },
+    { title: "能量转换 · 太宅", desc: "居家充电型人格" },
+    { title: "能量转换 · 太爱玩", desc: "体验派人格" },
+    { title: "能量转换 · 太冲动", desc: "行动力强型人格" },
+    { title: "能量转换 · 太犹豫", desc: "谨慎决策型人格" },
+    { title: "能量转换 · 太强势", desc: "领导力型人格" },
+    { title: "能量转换 · 太软弱", desc: "和平型人格" },
+    { title: "能量转换 · 太啰嗦", desc: "表达欲强型人格" },
+    { title: "能量转换 · 太沉默", desc: "思考型人格" },
+    { title: "能量转换 · 太挑剔", desc: "细节控型人格" },
+    { title: "能量转换 · 太随意", desc: "佛系型人格" }
+  ],
+  douyin: [
+    { title: "抖音热梗 · 白菜对我笑", desc: "空耳梗，原曲葡萄牙语Beleza para mim，谐音白菜对我笑，寓意百财笑，好运来" },
+    { title: "抖音热梗 · 你是那只酱板鸭", desc: "雪山飞狐二创梗，你可曾在雪山上救过一只狐狸？不，我是那只酱板鸭，荒诞搞笑" },
+    { title: "抖音热梗 · 三花猫大开门", desc: "猫猫祟祟蒙体，听指令选物品，蒙对喊真棒，治愈系热梗" },
+    { title: "抖音热梗 · 鸽子谣", desc: "魔性洗脑舞蹈BGM，刷到就忍不住跟着晃，DNA动了" },
+    { title: "抖音热梗 · 哭哭马", desc: "吉祥物逆袭，委屈哭脸，腮红鼻孔跑下巴，离谱又可爱" },
+    { title: "抖音热梗 · 丹尼尔", desc: "魔性音乐+夸张动作，又唐又阴，笑到绷不住" },
+    { title: "抖音热梗 · 大笑奶龙", desc: "奶龙魔性大笑，治愈解压，全网模仿" },
+    { title: "抖音热梗 · papa婴儿", desc: "面部表情梗，宅实秋干，猎奇搞笑" },
+    { title: "抖音热梗 · 聚财咒", desc: "DJ鬼鬼于航，世间万物皆为我所用，斩尽小人，魔性二创" },
+    { title: "抖音热梗 · 你已急哭", desc: "调侃对方急了，破防了，搞笑嘲讽" },
+    { title: "抖音热梗 · 上海有个规矩", desc: "霸气语录，做事有原则，有底线" },
+    { title: "抖音热梗 · 我的身材很曼妙", desc: "答非所问梗，巧妙回避尴尬话题" },
+    { title: "抖音热梗 · 四季钥匙", desc: "趣味谐音梗，调侃日常小事" },
+    { title: "抖音热梗 · 自愿流浪", desc: "幽默自嘲，想暂时放下压力，放空自己" },
+    { title: "抖音热梗 · 老来得己", desc: "慢慢学会爱自己，接纳自己，与自己和解" },
+    { title: "抖音热梗 · 蒜鸟蒜鸟", desc: "谐音算了算了，佛系释怀，不纠结不内耗" },
+    { title: "抖音热梗 · 邪修", desc: "不走常规路线，用灵活方式解决问题" },
+    { title: "抖音热梗 · 班味入脑", desc: "工作状态过于投入，生活与工作分不开" },
+    { title: "抖音热梗 · 工位坐禅", desc: "上班安静专注，内心平静投入工作" },
+    { title: "抖音热梗 · 目标躺平", desc: "立下目标后暂时放松，劳逸结合" },
+    { title: "抖音热梗 · 单身轮回", desc: "幽默形容单身状态循环，轻松无焦虑" },
+    { title: "抖音热梗 · 需求永生", desc: "职场调侃，工作任务持续优化，不断完善" },
+    { title: "抖音热梗 · 快递空虚症", desc: "拆完快递后的短暂失落，日常趣味情绪" },
+    { title: "抖音热梗 · 奶绿波", desc: "形容人群密集、热闹拥挤的场景" },
+    { title: "抖音热梗 · 养龙虾", desc: "部署调教开源AI智能体OpenClaw，数字龙虾打工仔" },
+    { title: "抖音热梗 · 脱脂牛马", desc: "边上班边被动瘦身的打工人自嘲" },
+    { title: "抖音热梗 · 香翅捞饭", desc: "谐音想吃牢饭，警示守底线" },
+    { title: "抖音热梗 · 人脸痞老板", desc: "跨次元P图，荒诞搞笑破圈" },
+    { title: "抖音热梗 · 涂山，我罩的", desc: "IP护短，霸气社交宣言，义气拉满" },
+    { title: "抖音热梗 · 肯优麦瑞蜜", desc: "快餐谐音，干饭人专属，快乐密码" },
+    { title: "抖音热梗 · 无稽之谈", desc: "春晚梗，形容光画饼不干活，满嘴废话" },
+    { title: "抖音热梗 · 我不光是来XX的", desc: "沈腾春晚口误，万能搞笑造句" },
+    { title: "抖音热梗 · 手搓AI", desc: "形容人牛到不像真人，模仿精准，手搓AI本人" },
+    { title: "抖音热梗 · 爱你老己", desc: "把自己当老朋友来宠，爱自己" },
+    { title: "抖音热梗 · 我的快乐在哪里", desc: "歌曲梗，搭配ww前缀，表达无奈自嘲" },
+    { title: "抖音热梗 · 春晚机器人", desc: "2026马年春晚机器人耍长棍翻跟头名场面" },
+    { title: "抖音热梗 · 沈腾鼓掌", desc: "春晚沈腾鼓掌丢橘子皮名场面" },
+    { title: "抖音热梗 · ww", desc: "呜呜缩写，表达无奈、丧气、自嘲" },
+    { title: "抖音热梗 · 老己", desc: "自称，比我更亲切" },
+    { title: "抖音热梗 · 班味", desc: "打工人身上的疲惫气质，黑眼圈、油头、呆滞眼神" },
+    { title: "抖音热梗 · 精神股东", desc: "在评论区操心别人生活，催更提建议，操CEO的心" },
+    { title: "抖音热梗 · 已读乱回", desc: "答非所问、敷衍但礼貌的回复方式" },
+    { title: "抖音热梗 · 人设崩塌式休假", desc: "请假理由和实际干的事完全不符" },
+    { title: "抖音热梗 · 空降疲惫", desc: "周一早上突然被通知开会的绝望感" },
+    { title: "抖音热梗 · npc文学", desc: "用游戏NPC视角描述自己的生活" },
+    { title: "抖音热梗 · 精神离职", desc: "人还在工位，心已辞职" },
+    { title: "抖音热梗 · 情绪裸奔", desc: "深夜在社交平台毫不掩饰表达真实情绪，早上后悔" },
+    { title: "抖音热梗 · 蛐蛐", desc: "说坏话的新说法" },
+    { title: "抖音热梗 · 尸体暖暖的", desc: "感动的新说法" },
+    { title: "抖音热梗 · 已老实，求放过", desc: "我错了的新说法" },
+    { title: "抖音热梗 · 钝感艺术", desc: "缺心眼的新说法" },
+    { title: "抖音热梗 · 全职儿女", desc: "啃老的新说法" },
+    { title: "抖音热梗 · 向上社交", desc: "傍大款的新说法" },
+    { title: "抖音热梗 · PPT你", desc: "给你画饼的新说法" },
+    { title: "抖音热梗 · KTV你", desc: "背后卖你的新说法" },
+    { title: "抖音热梗 · 凡学大师", desc: "显摆财富的新说法" },
+    { title: "抖音热梗 · 搞笑女", desc: "开心果的新说法" },
+    { title: "抖音热梗 · 优化", desc: "裁员的新说法" },
+    { title: "抖音热梗 · 上岸", desc: "录取的新说法" },
+    { title: "抖音热梗 · 吃瓜", desc: "围观的新说法" },
+    { title: "抖音热梗 · 活水", desc: "大厂内部转岗的新说法，例：“我申请活水了”" },
+    { title: "抖音热梗 · 内推", desc: "内部推荐入职的新说法，例：“求大佬内推”" },
+    { title: "抖音热梗 · 牛马", desc: "打工人自嘲，干最累的活拿最少的钱" },
+    { title: "抖音热梗 · 搬砖", desc: "上班打工的自嘲说法" },
+    { title: "抖音热梗 · 搞钱", desc: "努力工作赚钱的直白说法" },
+    { title: "抖音热梗 · 搞事业", desc: "专注工作、提升自己的说法" },
+    { title: "抖音热梗 · 摸鱼", desc: "上班偷懒的说法，例：“今天摸鱼了吗”" },
+    { title: "抖音热梗 · 摆烂", desc: "不想努力、躺平的说法" },
+    { title: "抖音热梗 · 卷", desc: "内卷的简称，例：“别卷了，躺平吧”" },
+    { title: "抖音热梗 · 躺平", desc: "佛系生活、不内卷的说法" },
+    { title: "抖音热梗 · 社畜", desc: "被工作压榨的打工人自嘲" },
+    { title: "抖音热梗 · 打工人", desc: "上班族的通用自称" },
+    { title: "抖音热梗 · 干饭", desc: "吃饭的夸张说法，例：“干饭不积极，思想有问题”" },
+    { title: "抖音热梗 · 干饭魂", desc: "热爱吃饭的极致表达" },
+    { title: "抖音热梗 · 干饭王", desc: "吃饭最快最多的人" },
+    { title: "抖音热梗 · 干饭人", desc: "热爱吃饭的人" },
+    { title: "抖音热梗 · 绝绝子", desc: "太绝了的夸张说法" },
+    { title: "抖音热梗 · yyds", desc: "永远的神的缩写，表达极致赞美" },
+    { title: "抖音热梗 · 栓Q", desc: "thank you的谐音，表达无奈或感谢" },
+    { title: "抖音热梗 · 退退退", desc: "赶走不好的事物，魔性动作+口号" },
+    { title: "抖音热梗 · 挖野菜", desc: "恋爱脑的代名词，例：“别挖野菜了”" },
+    { title: "抖音热梗 · 恋爱脑", desc: "恋爱至上的人，例：“清醒点，别当恋爱脑”" },
+    { title: "抖音热梗 · 显眼包", desc: "爱出风头、搞笑的人" },
+    { title: "抖音热梗 · 普信男", desc: "普通却自信的男性" },
+    { title: "抖音热梗 · 普信女", desc: "普通却自信的女性" },
+    { title: "抖音热梗 · 破防", desc: "心理防线崩溃，例：“我破防了”" },
+    { title: "抖音热梗 · emo", desc: "情绪低落、难过，例：“今天emo了”" },
+    { title: "抖音热梗 · 裂开", desc: "心态崩了，例：“我裂开了”" },
+    { title: "抖音热梗 · 蚌埠住了", desc: "绷不住了，忍不住哭或笑" },
+    { title: "抖音热梗 · 泰酷辣", desc: "太酷了的谐音，表达赞美" },
+    { title: "抖音热梗 · 咱就是说", desc: "语气词，例：“咱就是说，这也太离谱了”" },
+    { title: "抖音热梗 · 一整个", desc: "程度副词，例：“一整个大无语”" },
+    { title: "抖音热梗 · 大无语", desc: "非常无语的夸张说法" },
+    { title: "抖音热梗 · 咱就是", desc: "咱就是说的简称" },
+    { title: "抖音热梗 · 咱", desc: "我的亲切说法" },
+    { title: "抖音热梗 · 咱就是说一整个", desc: "组合语气词，例：“咱就是说一整个大震惊”" },
+    { title: "抖音热梗 · 大震惊", desc: "非常震惊的说法" },
+    { title: "抖音热梗 · 大崩溃", desc: "非常崩溃的说法" },
+    { title: "抖音热梗 · 大开心", desc: "非常开心的说法" },
+    { title: "抖音热梗 · 大emo", desc: "非常emo的说法" },
+    { title: "抖音热梗 · 大无语事件", desc: "非常无语的事情" },
+    { title: "抖音热梗 · 离大谱", desc: "离谱的夸张说法" },
+    { title: "抖音热梗 · 离谱", desc: "不合常理、夸张" },
+    { title: "抖音热梗 · 离离原上谱", desc: "离谱的极致说法，谐音离离原上草" }
+  ],
+  zhichang: [
+    { title: "职场梗 · 活水", desc: "大厂内部转岗/内部竞聘机制，员工可申请调换部门/岗位，无需离职，是大厂保留人才的常见方式" },
+    { title: "职场梗 · 活水成功", desc: "内部转岗申请通过，成功调到新部门/岗位" },
+    { title: "职场梗 · 活水失败", desc: "内部转岗申请被拒，原因可能是原部门不放、新部门不接、面试不通过等" },
+    { title: "职场梗 · 活水面试", desc: "申请内部转岗时，需要参加新部门的面试，流程和社招类似" },
+    { title: "职场梗 · 活水背调", desc: "内部转岗时，新部门会向原部门了解候选人的工作表现、能力等情况" },
+    { title: "职场梗 · 活水流程", desc: "内部转岗的固定流程：提交申请→原部门审批→新部门面试→HR审批→入职新岗位" },
+    { title: "职场梗 · 活水名额", desc: "部分大厂内部转岗有固定名额，需竞争上岗" },
+    { title: "职场梗 · 活水冻结", desc: "公司暂停内部转岗，通常发生在裁员、业务调整期" },
+    { title: "职场梗 · 内推", desc: "通过公司内部员工推荐入职，比社招成功率更高，部分公司会给推荐人发放内推奖金" },
+    { title: "职场梗 · 内推码", desc: "内部员工生成的推荐码，候选人投递简历时填写，可提高简历通过率" },
+    { title: "职场梗 · 内推奖金", desc: "候选人通过内推入职并转正后，推荐人可获得的奖金，金额从几千到几万不等" },
+    { title: "职场梗 · 内推流程", desc: "内推固定流程：员工推荐简历→HR筛选→面试→offer→入职→转正→发放奖金" },
+    { title: "职场梗 · 内推链接", desc: "内部员工生成的专属简历投递链接，候选人通过该链接投递即为内推" },
+    { title: "职场梗 · 内推群", desc: "专门分享内推信息的微信群/QQ群，群内有各公司员工发布内推岗位" },
+    { title: "职场梗 · 内推失效", desc: "候选人超过规定时间未入职，或入职后未转正，导致内推奖金失效" },
+    { title: "职场梗 · 内推优先", desc: "内推候选人的简历会被优先查看，比普通社招候选人有优势" },
+    { title: "职场梗 · 内推面经", desc: "分享通过内推面试的经验和技巧" },
+    { title: "职场梗 · 优化", desc: "裁员的委婉说法，例：“公司这次优化了10%的员工”" },
+    { title: "职场梗 · 毕业", desc: "大厂裁员的另一种委婉说法，例：“我被毕业了”" },
+    { title: "职场梗 · N+1", desc: "裁员赔偿标准，N是工作年限，+1是代通知金，例：“赔偿谈的是N+1”" },
+    { title: "职场梗 · 2N", desc: "违法裁员的双倍赔偿标准，例：“公司违法裁员，我要2N赔偿”" },
+    { title: "职场梗 · 协商解除", desc: "公司与员工协商解除劳动合同，通常会支付赔偿金" },
+    { title: "职场梗 · 被动离职", desc: "被公司裁员、劝退，而非主动辞职" },
+    { title: "职场梗 · 主动离职", desc: "员工自己提出辞职，通常没有赔偿金" },
+    { title: "职场梗 · 裸辞", desc: "没有找好下家就辞职，风险较高" },
+    { title: "职场梗 · 骑驴找马", desc: "一边上班一边找新工作，是最常见的离职方式" },
+    { title: "职场梗 · 金三银四", desc: "每年3、4月是求职跳槽的黄金时期，岗位多、机会多" },
+    { title: "职场梗 · 金九银十", desc: "每年9、10月是求职跳槽的次黄金时期" },
+    { title: "职场梗 · 求职淡季", desc: "1、2月和7、8月，求职机会少，是跳槽淡季" },
+    { title: "职场梗 · 背调", desc: "背景调查，入职前核实候选人的工作经历、薪资、表现等信息" },
+    { title: "职场梗 · 背调不过", desc: "背景调查发现问题，导致无法入职" },
+    { title: "职场梗 · 入职背调", desc: "入职前的背景调查，是大厂的常规流程" },
+    { title: "职场梗 · 离职证明", desc: "离职后公司开具的证明，证明员工已解除劳动合同" },
+    { title: "职场梗 · 竞业协议", desc: "离职后不得在规定时间内入职竞争对手公司，公司会支付竞业补偿金" },
+    { title: "职场梗 · 竞业补偿金", desc: "遵守竞业协议的补偿，通常为离职前工资的30%-50%" },
+    { title: "职场梗 · 年终奖", desc: "年底发放的奖金，金额通常和公司业绩、个人表现挂钩" },
+    { title: "职场梗 · 13薪", desc: "一年发13个月的工资，第13个月工资通常在年底发放" },
+    { title: "职场梗 · 14薪", desc: "一年发14个月的工资，比13薪多一个月" },
+    { title: "职场梗 · 股票", desc: "公司发放的股权/期权，是大厂核心员工的常见福利" },
+    { title: "职场梗 · 期权", desc: "未来以固定价格购买公司股票的权利，需满足一定条件才能行权" },
+    { title: "职场梗 · 行权", desc: "行使期权，以固定价格购买公司股票" },
+    { title: "职场梗 · 限制性股票", desc: "有解锁条件的股票，需满足工作年限、业绩等条件才能解锁" },
+    { title: "职场梗 · 画饼", desc: "领导承诺空头福利，只说不做，例：“老板又给我画饼了，说年底涨薪”" },
+    { title: "职场梗 · 饼王", desc: "特别会画饼的领导，例：“我们老板是个饼王”" },
+    { title: "职场梗 · 饼太大", desc: "承诺的福利太夸张，不可能实现，例：“这饼太大了，我吃不下”" },
+    { title: "职场梗 · 背锅", desc: "替别人承担错误责任，例：“这次项目出问题，我背锅了”" },
+    { title: "职场梗 · 甩锅", desc: "把自己的错误责任推给别人，例：“别甩锅给我，这不是我的问题”" },
+    { title: "职场梗 · 锅王", desc: "经常背锅的人，例：“我是公司的锅王，啥锅都背”" },
+    { title: "职场梗 · 甩锅侠", desc: "特别会甩锅的人，例：“他是个甩锅侠，别和他合作”" },
+    { title: "职场梗 · PUA", desc: "职场精神控制，领导通过否定、打压、画饼让员工自我怀疑、拼命工作" },
+    { title: "职场梗 · 职场PUA", desc: "发生在职场中的PUA行为" },
+    { title: "职场梗 · 反PUA", desc: "拒绝被精神控制，保持清醒，例：“我学会反PUA了，老板说啥我都不听”" },
+    { title: "职场梗 · 996", desc: "早9点上班，晚9点下班，一周6天，是互联网大厂的常见工作模式" },
+    { title: "职场梗 · 007", desc: "全天无休，一天24小时待命，比996更极端的工作模式" },
+    { title: "职场梗 · 大小周", desc: "一周单休一周双休，交替进行，是部分公司的休息制度" },
+    { title: "职场梗 · 双休", desc: "一周休息两天，是最常规的休息制度" },
+    { title: "职场梗 · 单休", desc: "一周只休息一天，工作强度较大" },
+    { title: "职场梗 · 调休", desc: "把休息日和工作日调换，例：“国庆调休，前一周要上7天班”" },
+    { title: "职场梗 · 加班", desc: "超出规定工作时间的工作，例：“今天又要加班到10点”" },
+    { title: "职场梗 · 无偿加班", desc: "没有加班费的加班，是互联网行业的常态" },
+    { title: "职场梗 · 加班费", desc: "加班的报酬，法定标准是工作日1.5倍、周末2倍、法定节假日3倍" },
+    { title: "职场梗 · 调休加班", desc: "加班后不发加班费，而是安排调休" },
+    { title: "职场梗 · 摸鱼", desc: "上班时间偷懒，不认真工作，例：“今天摸鱼看了一天视频”" },
+    { title: "职场梗 · 摸鱼搭子", desc: "上班一起摸鱼的同事，例：“我的摸鱼搭子请假了，今天没人聊天”" },
+    { title: "职场梗 · 摸鱼技巧", desc: "上班偷懒不被发现的方法，例：“分享几个摸鱼技巧”" },
+    { title: "职场梗 · 摸鱼神器", desc: "帮助上班摸鱼的工具，如防窥屏、桌面伪装软件等" },
+    { title: "职场梗 · 划水", desc: "和摸鱼类似，指工作敷衍、不认真，例：“他上班一直在划水，啥也不干”" },
+    { title: "职场梗 · 划水大师", desc: "特别会划水的人，例：“他是划水大师，工资照拿，活儿一点不干”" },
+    { title: "职场梗 · 内卷", desc: "无意义的内部竞争，例：“公司内卷太严重，下班都没人走”" },
+    { title: "职场梗 · 卷王", desc: "特别能内卷的人，例：“我们组的卷王每天加班到12点”" },
+    { title: "职场梗 · 卷不动了", desc: "不想再内卷，想躺平，例：“我卷不动了，准备摆烂”" },
+    { title: "职场梗 · 躺平", desc: "佛系工作，不求上进，不内卷，例：“我现在躺平了，到点就下班”" },
+    { title: "职场梗 · 躺平族", desc: "选择躺平的职场人，例：“我们公司有很多躺平族”" },
+    { title: "职场梗 · 摆烂", desc: "比躺平更极端，完全不工作，例：“摆烂了，这个项目爱咋咋地”" },
+    { title: "职场梗 · 摆烂式上班", desc: "上班只做最低限度的工作，多一点都不干" }
+  ]
+};
+
+let currentTab = 'all';
+const toast = document.getElementById('toast');
+const resultEl = document.getElementById('result');
+const keywordInput = document.getElementById('keyword');
+const modeBtn = document.getElementById('modeBtn');
+
+// 切换分类
+function switchTab(tab){
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderList(currentTab === 'all' ? getAll() : data[tab] || []);
+}
+
+// 获取全部数据
+function getAll(){
+  let all = [];
+  for(let key in data){
+    all = all.concat(data[key]);
+  }
+  return all;
+}
+
+// 搜索功能
+function search(){
+  const kw = keywordInput.value.trim().toLowerCase();
+  if(!kw){
+    switchTab('all');
+    return;
+  }
+  let list = getAll();
+  const matched = list.filter(i=>
+    i.title.toLowerCase().includes(kw) || i.desc.toLowerCase().includes(kw)
+  );
+  renderList(matched, kw);
+}
+
+// 随机梗
+function randomWord(){
+  const list = getAll();
+  const item = list[Math.floor(Math.random()*list.length)];
+  keywordInput.value = '';
+  renderList([item]);
+  showToast('随机梗送达 ✨');
+  fireworks();
+}
+
+// 暗黑模式
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+  modeBtn.textContent = document.body.classList.contains('dark') ? '白天模式' : '暗黑模式';
+}
+
+// 渲染列表
+function renderList(list, highlightKw=''){
+  if(list.length === 0){
+    resultEl.innerHTML = `<div class="empty"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><p>没有找到相关梗哦～</p></div>`;
+    return;
+  }
+
+  let html = '';
+  list.forEach(item => {
+    let title = item.title;
+    let desc = item.desc;
+    if(highlightKw){
+      const reg = new RegExp(highlightKw, 'gi');
+      title = title.replace(reg, `<span class="highlight">${highlightKw}</span>`);
+      desc = desc.replace(reg, `<span class="highlight">${highlightKw}</span>`);
+    }
+    html += `
+    <div class="item">
+      <div class="content">
+        <div class="title">${title}</div>
+        <div class="desc">${desc}</div>
+      </div>
+      <button class="copy-btn" onclick="copyText('${item.desc.replace(/'/g, "\\'")}')">复制</button>
+    </div>
+    `;
+  });
+  resultEl.innerHTML = html;
+
+  // 动画显示
+  setTimeout(()=>{
+    document.querySelectorAll('.item').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('show'), i*50);
+    });
+  }, 10);
+}
+
+// 复制功能
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>{
+    showToast('复制成功 ✅');
+  });
+}
+
+// 提示框
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'), 1500);
+}
+
+// 烟花效果
+function fireworks(){
+  const fw = document.getElementById('fireworks');
+  fw.innerHTML = '';
+  for(let i=0;i<15;i++){
+    const f = document.createElement('div');
+    f.style.position = 'absolute';
+    f.style.width = '6px';
+    f.style.height = '6px';
+    f.style.background = '#fff';
+    f.style.borderRadius = '50%';
+    f.style.left = Math.random()*100 + '%';
+    f.style.top = Math.random()*100 + '%';
+    f.style.animation = 'firework 1s ease forwards';
+    fw.appendChild(f);
+  }
+  setTimeout(()=>fw.innerHTML='', 1000);
+}
+
+// 初始化
+window.onload = () => {
+  switchTab('all');
+}
+</script>
+</body>
+</html>
